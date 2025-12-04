@@ -1,0 +1,73 @@
+version: '3.8'
+
+services:
+  # Backend API
+  backend:
+    build: .
+    container_name: spoilage-prediction-backend
+    ports:
+      - "5000:5000"
+    environment:
+      - FLASK_ENV=production
+      - DEBUG=False
+      - DATABASE_URL=postgresql://postgres:postgres@db:5432/spoilage_prediction
+      - SECRET_KEY=${SECRET_KEY:-change-this-in-production}
+    volumes:
+      - ./uploads:/app/uploads
+      - ./reports:/app/reports
+      - ./logs:/app/logs
+      - ./models:/app/models
+    depends_on:
+      - db
+      - redis
+    restart: unless-stopped
+    networks:
+      - spoilage-network
+
+  # PostgreSQL Database
+  db:
+    image: postgres:15-alpine
+    container_name: spoilage-prediction-db
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=spoilage_prediction
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    restart: unless-stopped
+    networks:
+      - spoilage-network
+
+  # Redis for caching (optional)
+  redis:
+    image: redis:7-alpine
+    container_name: spoilage-prediction-redis
+    ports:
+      - "6379:6379"
+    restart: unless-stopped
+    networks:
+      - spoilage-network
+
+  # pgAdmin for database management (optional)
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: spoilage-prediction-pgadmin
+    environment:
+      - PGADMIN_DEFAULT_EMAIL=admin@spoilagepredictor.com
+      - PGADMIN_DEFAULT_PASSWORD=admin
+    ports:
+      - "5050:80"
+    depends_on:
+      - db
+    restart: unless-stopped
+    networks:
+      - spoilage-network
+
+volumes:
+  postgres_data:
+
+networks:
+  spoilage-network:
+    driver: bridge

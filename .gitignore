@@ -1,0 +1,59 @@
+# Node
+node_modules/
+dist/
+.vite/
+.env.local
+.env.*.local
+.env
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# TypeScript
+*.tsbuildinfo
+
+# Vite
+/.vite
+
+# Python
+venv/
+.env
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Conda
+.conda/
+
+# IDEs
+.vscode/
+.idea/
+.DS_Store
+
+# Logs
+logs/
+*.log
+
+# Build outputs
+build/
+dist/
+
+# Mac
+*.DS_Store
+
+# Coverage
+coverage/
+
+# Misc
+*.sqlite3
+spoilage_prediction.db
+
+# Ignore local backend venvs
+src/backend/venv/
+
+# Ignore node global lock
+package-lock.json
+
+# Add other files you want to ignore
